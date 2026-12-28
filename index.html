@@ -20,13 +20,16 @@ header{background:var(--red);color:#fff}nav{display:flex;justify-content:space-b
 .act{display:flex;flex-wrap:wrap;gap:10px}.act .w{background:#fff}
 @media(max-width:680px){.hero{grid-template-columns:minmax(0,1fr)}.hero .big{order:-1}}
 </style>
-<header><div class="in"><nav><b>Zero Yen Shelf</b><a href="https://x.com/0xAIlabs">Follow @0xAIlabs</a></nav>
+<header><div class="in"><nav><b>Zero Yen Shelf</b><a class="btn" href="https://x.com/intent/follow?screen_name=0xAIlabs" target="_blank" rel="noopener">Follow</a></nav>
 <div class="hero"><div><h1>Free anime, manga and comics</h1><p>Press play and watch right here, or pick from <span id="n">hundreds of</span> series on official sites. No sign up, no fake players.</p><div class="act"><a class="btn" href="#watch">Watch now</a><button class="btn w" id="luck">Surprise me</button></div></div><div class="big"><div class="vid" id="top"></div><p id="topt"></p></div></div></div></header>
 <style>
 #watch{background:#17100f;color:#fff4ee;padding-block:clamp(28px,4vw,52px)}#watch h2+p{color:#cdb9b1;margin:8px 0 20px;max-width:62ch}#watch h2:not(:first-child){margin-top:44px}
-.vs{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:26px 18px}.vs [hidden]{display:none}.vs b{display:block;font-size:18px;margin-top:10px;line-height:1.25}.vs span{color:#cdb9b1;font-size:15px}.vs a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--sun)}
+.vs{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:26px 18px}.vs [hidden]{display:none}#watch .fol{background:var(--red);color:#fff;margin-top:44px;padding:24px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}#watch .fol h2{margin:0}#watch .fol p{margin:8px 0 0;color:#fff;max-width:52ch}
+#bar{position:fixed;inset:auto 0 0;z-index:5;background:var(--sun);color:#17100f;display:flex;align-items:center;gap:10px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));border-top:3px solid #17100f}#bar b{flex:1;line-height:1.25}#bar .btn{background:#17100f;color:#fff;padding:6px 18px}#bar button{width:44px;height:44px;border:0;background:none;font-size:26px;cursor:pointer}#bar[hidden]{display:none}footer{padding-bottom:96px!important}
+dialog{border:3px solid #17100f;background:#fff;color:#17100f;padding:26px;max-width:min(420px,90vw)}dialog::backdrop{background:#000a}dialog p{margin:12px 0 20px}dialog div{display:flex;flex-wrap:wrap;gap:10px}dialog .btn.l{background:#fff}
+.vs b{display:block;font-size:18px;margin-top:10px;line-height:1.25}.vs span{color:#cdb9b1;font-size:15px}.vs a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--sun)}
 </style>
-<section id="watch"><div class="in"><h2>Full episodes and movies</h2><p>Streamed by the rights holders on their own YouTube channels. Videos that cannot play in your country are hidden.</p><div class="vs" id="eps"></div><h2>Trailers</h2><p>From the official channels of Crunchyroll, VIZ Media and One Piece.</p><div class="vs" id="trs"></div></div></section>
+<section id="watch"><div class="in"><h2>Full episodes and movies</h2><p>Streamed by the rights holders on their own YouTube channels. Videos that cannot play in your country are hidden.</p><div class="vs" id="eps"></div><div class="fol"><div><h2>I share free finds like this on X</h2><p>This site is free. If it saved you time, a follow is the nicest way to say thanks.</p></div><a class="btn" href="https://x.com/intent/follow?screen_name=0xAIlabs" target="_blank" rel="noopener">Follow @0xAIlabs</a></div><h2>Trailers</h2><p>From the official channels of Crunchyroll, VIZ Media and One Piece.</p><div class="vs" id="trs"></div></div></section>
 
 <style>
 main{padding-block:clamp(28px,4vw,52px)}.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin:18px 0 12px}.bar input,.bar select{height:50px;border:2px solid var(--line);background:var(--bg);padding:0 14px;width:100%;border-radius:0}
@@ -46,6 +49,8 @@ footer{background:#17100f;color:#fff4ee;padding-block:30px}footer .in{display:fl
 </style>
 <section class="src"><div class="in"><h2>Where the links go</h2><p>Nothing is hosted here: videos play from YouTube and everything else opens on the official site. Free means different things on each site: some show ads, some open only selected chapters, and anime depends on your country.</p><ul id="src"></ul></div></section>
 <footer><div class="in"><p>Links collected December 2026. Titles belong to their owners, and Zero Yen Shelf is not affiliated with any of the sites listed. Check age ratings on the site before you start a series.</p><a href="https://x.com/0xAIlabs">More from @0xAIlabs on X</a></div></footer>
+<div id="bar"><b>Free finds like this, on X</b><a class="btn" href="https://x.com/intent/follow?screen_name=0xAIlabs" target="_blank" rel="noopener">Follow</a><button id="barx" aria-label="Close">×</button></div>
+<dialog id="ask"><h2>Enjoying it?</h2><p>I made this site for free. Follow @0xAIlabs on X to see the next one.</p><div><a class="btn" id="yes" href="https://x.com/intent/follow?screen_name=0xAIlabs" target="_blank" rel="noopener">Follow @0xAIlabs</a><button class="btn l" id="no">Maybe later</button></div></dialog>
 <script>{
 const W=[
 ["My Giant Nerd Boyfriend","Slice of life","slice-of-life/my-giant-nerd-boyfriend/list?title_no=958",79600000],
@@ -668,6 +673,10 @@ const vid=([t,i,d,u])=>`<div class="v"><div class="vid">${yt(i,t)}</div><b>${e(t
 $('top').innerHTML=yt(E[0][1],E[0][0]);$('topt').textContent=E[0][0]+'. '+E[0][2];
 $('eps').innerHTML=E.filter((x,i)=>i!=0).map(vid).join('');$('trs').innerHTML=R.map(vid).join('');
 draw();
+let asked=0;try{asked=+localStorage.getItem('zy-ask')||0}catch{}
+const ask=()=>{if(asked)return;asked=1;try{localStorage.setItem('zy-ask','1')}catch{}$('ask').showModal()};
+$('no').onclick=$('yes').onclick=()=>$('ask').close();$('barx').onclick=()=>$('bar').hidden=true;
+for(const i of ['more','luck','grid'])$(i).addEventListener('click',v=>{if(i!='grid'||v.target.closest('.sv'))ask()});
 // hide videos the viewer's country cannot play; the top player moves on to the next one
 const pl=[...E];let hi=0;
 const watch=f=>{try{new YT.Player(f,{events:{onError:()=>{const v=f.closest('.v')||document.querySelector(`.v iframe[src="${f.src}"]`)?.closest('.v');if(f.closest('#top')){if(++hi<pl.length){$('top').innerHTML=yt(pl[hi][1],pl[hi][0]);$('topt').textContent=pl[hi][0]+'. '+pl[hi][2];watch($('top').firstChild)}}else if(v)v.hidden=true}}})}catch{}};
