@@ -634,14 +634,14 @@ $('tabs').onclick=v=>{const b=v.target.closest('button');if(b){tab=b.dataset.t;l
 $('more').onclick=()=>{lim+=48;draw()};
 $('grid').onclick=v=>{const b=v.target.closest('.sv');if(!b)return;const i=b.dataset.id;my.has(i)?my.delete(i):my.add(i);try{localStorage.setItem('zy-list',JSON.stringify([...my]))}catch{}draw()};
 $('luck').onclick=()=>{const x=all[Math.random()*all.length|0];$('pick').innerHTML=`<div>Your random pick<br><b>${e(x.t)}</b><br>${x.k}, ${x.g}, on ${x.s}</div><a class="btn" style="background:#fff" href="${e(x.u)}" target="_blank" rel="noopener">Open it</a>`;$('pick').scrollIntoView({block:'center'})};
-const E=[["The Fable", "BSV6ODl_L4M", "Season 1, all 25 episodes, English dub", "https://kmanga.kodansha.com/title/10055/episode/323851"],
-["Jujutsu Kaisen", "LTjH5JdxtOA", "Episode 1, English dub", "https://www.viz.com/shonenjump/chapters/jujutsu-kaisen"],
-["Attack on Titan", "OEdHsZbJHrk", "Episode 1, English dub", ""],
+const E=[["Attack on Titan", "OEdHsZbJHrk", "Episode 1, English dub", ""],
+["The Fable", "BSV6ODl_L4M", "Season 1, all 25 episodes, English dub", "https://kmanga.kodansha.com/title/10055/episode/323851"],
 ["Blue Lock", "l4NiLn3LIoM", "Episode 1, English dub", "https://kmanga.kodansha.com/title/10008/episode/318774"],
 ["Tokyo Revengers", "8FiC6DLIzqQ", "Episode 1, English dub", "https://kmanga.kodansha.com/title/10075/episode/311605"],
 ["The Rising of the Shield Hero", "CXsebXvLvkU", "Episode 1, English dub", ""],
 ["Sentenced to be a Hero", "JWkxvaR3AhU", "Episode 1, sub and dub", ""],
 ["Tomb Raider King", "iBvBCLygZ2A", "Episode 1, sub and dub", ""],
+["Jujutsu Kaisen", "LTjH5JdxtOA", "Episode 1, English dub", "https://www.viz.com/shonenjump/chapters/jujutsu-kaisen"],
 ["Mob Psycho 100", "kG-BIWRAC6k", "Episode 1, English dub", ""],
 ["Classroom of the Elite", "cqkn9-DjrY0", "Episode 1, English dub", ""],
 ["Trigun", "jsD9FFwxDoY", "Episode 1, English dub", ""],
@@ -661,7 +661,7 @@ const R=[["One Piece Film God Valley", "civowa4OAF8", "Teaser trailer", "https:/
 ["Hunter x Hunter", "d6kBeJjTGnY", "Extended trailer", "https://www.viz.com/shonenjump/chapters/hunter-x-hunter"]];
 const yt=(i,t)=>`<iframe src="https://www.youtube-nocookie.com/embed/${i}" title="${e(t)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
 const vid=([t,i,d,u])=>`<div><div class="vid">${yt(i,t)}</div><b>${e(t)}</b><span>${d}</span>${u?`<br><a href="${u}" target="_blank" rel="noopener">Read the manga</a>`:''}</div>`;
-$('top').innerHTML=yt(E[1][1],E[1][0]);$('topt').textContent=E[1][0]+'. '+E[1][2];
-$('eps').innerHTML=E.filter((x,i)=>i!=1).map(vid).join('');$('trs').innerHTML=R.map(vid).join('');
+$('top').innerHTML=yt(E[0][1],E[0][0]);$('topt').textContent=E[0][0]+'. '+E[0][2];
+$('eps').innerHTML=E.filter((x,i)=>i!=0).map(vid).join('');$('trs').innerHTML=R.map(vid).join('');
 draw();
 }</script></body></html>
